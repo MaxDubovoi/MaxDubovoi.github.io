@@ -14,13 +14,14 @@
 <body>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="{{ '/' | relative_url }}">{% if s.logo and s.logo != "" %}<img src="{{ s.logo | relative_url }}" alt="{{ s.name | escape }}">{% else %}{{ s.name | default: site.title }}{% endif %}</a>
+    <a class="brand" href="{{ '/' | relative_url }}">{% if s.logo and s.logo != "" %}<img src="{{ s.logo | relative_url }}" alt="{{ s.name | escape }}">{% else %}{% include mark.html %}{{ s.name | default: site.title }}{% endif %}</a>
     <nav>
       <a href="{{ '/catalog/' | relative_url }}">{{ s.catalog_title | default: "Каталог" }}</a>
       {% assign menu_pages = site.info | where: "menu", true | sort: "order" %}
       {% for m in menu_pages %}<a href="{{ m.url | relative_url }}">{{ m.title }}</a>{% endfor %}
       <a href="#contacts">Контакти</a>
     </nav>
+    {% if s.phone and s.phone != "" %}<a class="btn phone" href="tel:{{ s.phone | remove: ' ' }}">{{ s.phone }}</a>{% endif %}
   </div>
   <div class="scale" aria-hidden="true"></div>
 </header>

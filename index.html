@@ -5,23 +5,27 @@ layout: default
 {% assign all = site.products | where_exp: "p", "p.hidden != true" %}
 <section class="wrap hero">
   <div class="hcopy">
-    <h1>{{ s.name | default: site.title }}</h1>
+    <h1>{{ s.hero_title | default: s.name }}</h1>
     {% if s.tagline and s.tagline != "" %}<p class="lead">{{ s.tagline }}</p>{% endif %}
     {% if s.home_text and s.home_text != "" %}<div class="prose">{{ s.home_text | markdownify }}</div>{% endif %}
     <div class="actions">
-      <a class="btn" href="{{ '/catalog/' | relative_url }}">{{ s.catalog_title | default: "Каталог" }}</a>
-      {% if s.phone and s.phone != "" %}<a class="btn alt" href="tel:{{ s.phone | remove: ' ' }}">{{ s.phone }}</a>{% endif %}
+      <a class="btn" href="{{ '/catalog/' | relative_url }}">Дивитися каталог</a>
+      <a class="btn alt" href="#contacts">Запит ціни</a>
     </div>
   </div>
-  {% if s.hero_image and s.hero_image != "" %}<div class="himg cut"><img src="{{ s.hero_image | relative_url }}" alt=""></div>{% endif %}
+  {% if s.hero_image and s.hero_image != "" %}
+  <div class="himg cut"><img src="{{ s.hero_image | relative_url }}" alt=""></div>
+  {% else %}
+  <div class="himg cut empty-hero" aria-hidden="true">{% include mark.html %}</div>
+  {% endif %}
 </section>
 
 {% assign cats = all | map: "category" | uniq | sort %}
 {% if cats.size > 0 %}
 <section class="wrap">
   <h2 class="sec">Категорії</h2>
-  <div class="chips">
-    {% for c in cats %}{% if c and c != "" %}{% assign n = all | where: "category", c | size %}<a class="chip" href="{{ '/catalog/' | relative_url }}#{{ c | uri_escape }}">{{ c }} <span>{{ n }}</span></a>{% endif %}{% endfor %}
+  <div class="tiles">
+    {% for c in cats %}{% if c and c != "" %}{% assign n = all | where: "category", c | size %}<a class="tile" href="{{ '/catalog/' | relative_url }}#{{ c | uri_escape }}"><b>{{ c }}</b><span>Товарів: {{ n }}</span></a>{% endif %}{% endfor %}
   </div>
 </section>
 {% endif %}
@@ -36,8 +40,10 @@ layout: default
 {% endif %}
 
 {% if s.about and s.about != "" %}
-<section class="wrap prose narrow about">
-  <h2>Про нас</h2>
-  {{ s.about | markdownify }}
+<section class="band">
+  <div class="wrap prose">
+    <h2>Про нас</h2>
+    {{ s.about | markdownify }}
+  </div>
 </section>
 {% endif %}
