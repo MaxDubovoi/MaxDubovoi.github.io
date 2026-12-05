@@ -1,0 +1,17 @@
+title: Інструменти
+lang: uk
+baseurl: ""
+markdown: kramdown
+collections:
+  products:
+    output: true
+    permalink: /catalog/:name/
+  info:
+    output: true
+    permalink: /:name/
+defaults:
+  - scope: { path: "", type: products }
+    values: { layout: product }
+  - scope: { path: "", type: info }
+    values: { layout: page }
+exclude: [README.md, ІНСТРУКЦІЯ.md]

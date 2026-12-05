@@ -1,0 +1,60 @@
+---
+layout: default
+permalink: /catalog/
+title: Каталог
+---
+{% assign s = site.data.settings %}
+{% assign all = site.products | where_exp: "p", "p.hidden != true" | sort: "title" %}
+{% assign cats = all | map: "category" | uniq | sort %}
+<section class="wrap">
+  <h1>{{ s.catalog_title | default: "Каталог" }}</h1>
+  {% if s.catalog_intro and s.catalog_intro != "" %}<p class="lead">{{ s.catalog_intro }}</p>{% endif %}
+  <div class="clayout">
+    <aside class="filters">
+      <label class="sr" for="q">Пошук</label>
+      <input id="q" type="search" placeholder="Пошук за назвою або артикулом">
+      <div class="chips vert">
+        <button type="button" class="chip" data-filter="" aria-pressed="true">Усі <span>{{ all.size }}</span></button>
+        {% for c in cats %}{% if c and c != "" %}{% assign n = all | where: "category", c | size %}<button type="button" class="chip" data-filter="{{ c | escape }}" aria-pressed="false">{{ c }} <span>{{ n }}</span></button>{% endif %}{% endfor %}
+      </div>
+    </aside>
+    <div>
+      <div class="grid" id="grid">{% for p in all %}{% include card.html p=p %}{% endfor %}</div>
+      <p id="empty" class="empty" hidden>Нічого не знайдено. Спробуйте інший запит або зателефонуйте нам.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('#grid .card'));
+  var chips = [].slice.call(document.querySelectorAll('[data-filter]'));
+  var q = document.getElementById('q'), empty = document.getElementById('empty');
+  var cat = '';
+  function fromHash() {
+    try { cat = decodeURIComponent(location.hash.slice(1)); } catch (e) { cat = ''; }
+  }
+  function apply() {
+    var term = q.value.trim().toLowerCase(), shown = 0;
+    cards.forEach(function (c) {
+      var ok = (!cat || c.getAttribute('data-cat') === cat) &&
+               (!term || c.getAttribute('data-q').toLowerCase().indexOf(term) !== -1);
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    chips.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === cat ? 'true' : 'false');
+    });
+    empty.hidden = shown !== 0;
+  }
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      cat = b.getAttribute('data-filter');
+      history.replaceState(null, '', cat ? '#' + encodeURIComponent(cat) : location.pathname);
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+  window.addEventListener('hashchange', function () { fromHash(); apply(); });
+  fromHash(); apply();
+})();
+</script>

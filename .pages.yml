@@ -1,0 +1,73 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: settings
+    label: Налаштування сайту
+    type: file
+    path: _data/settings.yml
+    fields:
+      - { name: name, label: Назва сайту, type: string }
+      - { name: tagline, label: Слоган (під назвою), type: string }
+      - { name: logo, label: Логотип (необов'язково), type: image }
+      - { name: hero_image, label: Головне фото на першій сторінці, type: image }
+      - { name: accent, label: Колір кнопок (HEX, наприклад #1F5FBF), type: string }
+      - { name: home_text, label: Текст на головній під заголовком, type: rich-text }
+      - { name: about, label: Про нас (блок на головній), type: rich-text }
+      - { name: phone, label: Телефон, type: string }
+      - { name: telegram, label: Telegram (нік без @), type: string }
+      - { name: viber, label: Viber (номер, напр. +380501234567), type: string }
+      - { name: email, label: E-mail, type: string }
+      - { name: address, label: Адреса, type: text }
+      - { name: hours, label: Години роботи, type: string }
+      - { name: map_link, label: Посилання на карту (Google Maps), type: string }
+      - { name: form_action, label: Адреса форми запитів (Formspree тощо), type: string }
+      - { name: no_price_text, label: Текст, якщо ціна не вказана, type: string }
+      - { name: catalog_title, label: Заголовок каталогу, type: string }
+      - { name: catalog_intro, label: Текст над каталогом, type: text }
+      - { name: footer_note, label: Додатковий текст унизу сайту, type: text }
+
+  - name: products
+    label: Товари
+    type: collection
+    path: _products
+    filename: "{primary}.md"
+    view:
+      fields: [title, category, price]
+    fields:
+      - { name: title, label: Назва, type: string }
+      - { name: category, label: Категорія (нову можна вписати просто тут), type: string }
+      - { name: price, label: Ціна (можна текстом, напр. від 250 грн), type: string }
+      - name: availability
+        label: Наявність
+        type: select
+        options:
+          values: [В наявності, Під замовлення, Немає в наявності]
+      - { name: sku, label: Артикул, type: string }
+      - { name: image, label: Головне фото, type: image }
+      - { name: gallery, label: Додаткові фото, type: image, list: true }
+      - { name: summary, label: Короткий опис (для картки), type: text }
+      - name: specs
+        label: Характеристики
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Параметр (напр. Діаметр), type: string }
+          - { name: value, label: Значення (напр. 10 мм), type: string }
+      - { name: featured, label: Показувати на головній, type: boolean }
+      - { name: hidden, label: Сховати з сайту, type: boolean }
+      - { name: body, label: Повний опис, type: rich-text }
+
+  - name: info
+    label: Сторінки
+    type: collection
+    path: _info
+    filename: "{primary}.md"
+    view:
+      fields: [title, menu, order]
+    fields:
+      - { name: title, label: Заголовок, type: string }
+      - { name: menu, label: Показувати в меню, type: boolean }
+      - { name: order, label: Порядок у меню (1, 2, 3...), type: number }
+      - { name: body, label: Текст сторінки, type: rich-text }
