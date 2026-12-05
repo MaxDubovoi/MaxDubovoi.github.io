@@ -1,0 +1,10 @@
+{% assign p = include.p %}{% assign s = site.data.settings %}
+<a class="card cut" href="{{ p.url | relative_url }}" data-cat="{{ p.category | escape }}" data-q="{{ p.title | append: ' ' | append: p.category | append: ' ' | append: p.sku | append: ' ' | append: p.summary | downcase | escape }}">
+  <div class="ph">{% if p.image and p.image != "" %}<img src="{{ p.image | relative_url }}" alt="{{ p.title | escape }}" loading="lazy">{% endif %}</div>
+  <div class="cb">
+    {% if p.category %}<div class="cat">{{ p.category }}</div>{% endif %}
+    <h3>{{ p.title }}</h3>
+    {% if p.summary %}<p>{{ p.summary }}</p>{% endif %}
+    <div class="meta"><span class="price">{{ p.price | default: s.no_price_text }}</span>{% if p.availability %}<span class="av">{{ p.availability }}</span>{% endif %}</div>
+  </div>
+</a>

@@ -1,0 +1,34 @@
+---
+layout: default
+---
+{% assign s = site.data.settings %}
+{% assign p = page %}
+<article class="wrap product">
+  <nav class="crumbs"><a href="{{ '/catalog/' | relative_url }}">{{ s.catalog_title | default: "Каталог" }}</a>{% if p.category %} / <a href="{{ '/catalog/' | relative_url }}#{{ p.category | uri_escape }}">{{ p.category }}</a>{% endif %}</nav>
+  <div class="pgrid">
+    <div class="gallery">
+      {% if p.image and p.image != "" %}<img src="{{ p.image | relative_url }}" alt="{{ p.title | escape }}">{% else %}<div class="ph big"></div>{% endif %}
+      {% for g in p.gallery %}<img src="{{ g | relative_url }}" alt="{{ p.title | escape }}" loading="lazy">{% endfor %}
+    </div>
+    <div class="info">
+      <h1>{{ p.title }}</h1>
+      <div class="meta"><span class="price">{{ p.price | default: s.no_price_text }}</span>{% if p.availability %}<span class="av">{{ p.availability }}</span>{% endif %}</div>
+      {% if p.sku and p.sku != "" %}<p class="sku">Артикул: {{ p.sku }}</p>{% endif %}
+      {% if p.summary %}<p class="lead">{{ p.summary }}</p>{% endif %}
+      {% if p.specs and p.specs.size > 0 %}
+      <table class="specs">{% for r in p.specs %}<tr><th>{{ r.name }}</th><td>{{ r.value }}</td></tr>{% endfor %}</table>
+      {% endif %}
+      <div class="actions">
+        {% if s.phone and s.phone != "" %}<a class="btn" href="tel:{{ s.phone | remove: ' ' }}">Зателефонувати</a>{% endif %}
+        {% if s.telegram and s.telegram != "" %}<a class="btn alt" href="https://t.me/{{ s.telegram | remove: '@' }}">Telegram</a>{% endif %}
+        {% if s.email and s.email != "" %}<a class="btn alt" href="mailto:{{ s.email }}?subject={{ 'Запит: ' | append: p.title | uri_escape }}">Написати</a>{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="prose">{{ content }}</div>
+  {% assign rel = site.products | where: "category", p.category | where_exp: "x", "x.url != page.url" | where_exp: "x", "x.hidden != true" %}
+  {% if p.category and rel.size > 0 %}
+  <h2 class="sec">Ще в категорії «{{ p.category }}»</h2>
+  <div class="grid">{% for x in rel limit: 4 %}{% include card.html p=x %}{% endfor %}</div>
+  {% endif %}
+</article>

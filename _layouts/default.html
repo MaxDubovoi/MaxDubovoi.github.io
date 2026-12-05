@@ -1,0 +1,32 @@
+{% assign s = site.data.settings %}<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title and page.url != "/" %}{{ page.title }} — {% endif %}{{ s.name | default: site.title }}</title>
+<meta name="description" content="{{ page.summary | default: s.tagline | strip_html | escape }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+{% if s.accent and s.accent != "" %}<style>:root{--accent:{{ s.accent }}}</style>{% endif %}
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | relative_url }}">{% if s.logo and s.logo != "" %}<img src="{{ s.logo | relative_url }}" alt="{{ s.name | escape }}">{% else %}{{ s.name | default: site.title }}{% endif %}</a>
+    <nav>
+      <a href="{{ '/catalog/' | relative_url }}">{{ s.catalog_title | default: "Каталог" }}</a>
+      {% assign menu_pages = site.info | where: "menu", true | sort: "order" %}
+      {% for m in menu_pages %}<a href="{{ m.url | relative_url }}">{{ m.title }}</a>{% endfor %}
+      <a href="#contacts">Контакти</a>
+    </nav>
+  </div>
+  <div class="scale" aria-hidden="true"></div>
+</header>
+<main>
+{{ content }}
+</main>
+{% include contact.html %}
+</body>
+</html>
