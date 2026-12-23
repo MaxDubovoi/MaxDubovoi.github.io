@@ -1,35 +1,50 @@
-{% assign s = site.data.settings %}
+{% assign s = site.data.settings %}{% assign h = site.data.home %}
 <footer id="contacts" class="foot">
-  <div class="wrap fgrid">
-    <div>
-      <h2>Контакти</h2>
-      <ul class="clist">
-        {% if s.phone and s.phone != "" %}<li><a href="tel:{{ s.phone | remove: ' ' }}">{{ s.phone }}</a></li>{% endif %}
-        {% if s.telegram and s.telegram != "" %}<li><a href="https://t.me/{{ s.telegram | remove: '@' }}">Telegram: @{{ s.telegram | remove: '@' }}</a></li>{% endif %}
-        {% if s.viber and s.viber != "" %}<li><a href="viber://chat?number=%2B{{ s.viber | remove: '+' | remove: ' ' }}">Viber</a></li>{% endif %}
-        {% if s.email and s.email != "" %}<li><a href="mailto:{{ s.email }}">{{ s.email }}</a></li>{% endif %}
-        {% if s.address and s.address != "" %}<li>{{ s.address }}{% if s.map_link and s.map_link != "" %} · <a href="{{ s.map_link }}">на карті</a>{% endif %}</li>{% endif %}
-        {% if s.hours and s.hours != "" %}<li>{{ s.hours }}</li>{% endif %}
-      </ul>
-      {% if s.footer_note and s.footer_note != "" %}<p class="note">{{ s.footer_note }}</p>{% endif %}
-    </div>
-    <div>
-      <h2>Запит ціни</h2>
-      {% if s.form_action and s.form_action != "" %}
-      <form action="{{ s.form_action }}" method="post" class="req">
-        <label>Ім'я<input name="name" required></label>
-        <label>Телефон<input name="phone" type="tel" required></label>
-        <label>Що вас цікавить<textarea name="message" rows="3"></textarea></label>
-        <button class="btn" type="submit">Надіслати запит</button>
-      </form>
-      {% else %}
-      {% if s.request_text and s.request_text != "" %}<p>{{ s.request_text }}</p>{% endif %}
-      <div class="actions">
-        {% if s.phone and s.phone != "" %}<a class="btn" href="tel:{{ s.phone | remove: ' ' }}">Зателефонувати</a>{% endif %}
-        {% if s.telegram and s.telegram != "" %}<a class="btn light" href="https://t.me/{{ s.telegram | remove: '@' }}">Telegram</a>{% endif %}
-        {% if s.email and s.email != "" %}<a class="btn light" href="mailto:{{ s.email }}">Написати</a>{% endif %}
+  <div class="wrap">
+    <p class="eb n lt">Співпраця</p>
+    <h2>{{ h.contact_title | default: "Контакти" }}</h2>
+    {% if h.contact_intro and h.contact_intro != "" %}<p class="fintro">{{ h.contact_intro }}</p>{% endif %}
+    <div class="fgrid">
+      <div>
+        <h3>{{ s.name | default: "Контакти" }}</h3>
+        <ul class="clist">
+          {% if s.address and s.address != "" %}<li class="dim">{{ s.address }}{% if s.map_link and s.map_link != "" %} · <a href="{{ s.map_link }}">на карті</a>{% endif %}</li>{% endif %}
+          {% if s.phone and s.phone != "" %}<li><a href="tel:{{ s.phone | remove: ' ' }}">{{ s.phone }}</a></li>{% endif %}
+          {% if s.telegram and s.telegram != "" %}<li><a href="https://t.me/{{ s.telegram | remove: '@' }}">Telegram: @{{ s.telegram | remove: '@' }}</a></li>{% endif %}
+          {% if s.viber and s.viber != "" %}<li><a href="viber://chat?number=%2B{{ s.viber | remove: '+' | remove: ' ' }}">Viber</a></li>{% endif %}
+          {% if s.email and s.email != "" %}<li><a href="mailto:{{ s.email }}">{{ s.email }}</a></li>{% endif %}
+          {% if s.hours and s.hours != "" %}<li class="dim">{{ s.hours }}</li>{% endif %}
+        </ul>
+        {% if s.footer_note and s.footer_note != "" %}<p class="note">{{ s.footer_note }}</p>{% endif %}
+      </div>
+      {% if h.tech_phone != "" or h.tech_email != "" %}
+      <div>
+        <h3>{{ h.tech_title | default: "Технічні консультації" }}</h3>
+        <ul class="clist">
+          {% if h.tech_phone and h.tech_phone != "" %}<li><a href="tel:{{ h.tech_phone | remove: ' ' }}">{{ h.tech_phone }}</a></li>{% endif %}
+          {% if h.tech_email and h.tech_email != "" %}<li><a href="mailto:{{ h.tech_email }}">{{ h.tech_email }}</a></li>{% endif %}
+        </ul>
       </div>
       {% endif %}
+      <div>
+        <h3>Запит ціни</h3>
+        {% if s.form_action and s.form_action != "" %}
+        <form action="{{ s.form_action }}" method="post" class="req">
+          <label>Ім'я<input name="name" required></label>
+          <label>Телефон<input name="phone" type="tel" required></label>
+          <label>Що вас цікавить<textarea name="message" rows="3"></textarea></label>
+          <button class="btn" type="submit">Надіслати запит</button>
+        </form>
+        {% else %}
+        {% if s.request_text and s.request_text != "" %}<p class="dim">{{ s.request_text }}</p>{% endif %}
+        <div class="actions">
+          {% if s.phone and s.phone != "" %}<a class="btn" href="tel:{{ s.phone | remove: ' ' }}">Зателефонувати</a>{% endif %}
+          {% if s.telegram and s.telegram != "" %}<a class="btn light" href="https://t.me/{{ s.telegram | remove: '@' }}">Telegram</a>{% endif %}
+          {% if s.email and s.email != "" %}<a class="btn light" href="mailto:{{ s.email }}">Написати</a>{% endif %}
+        </div>
+        {% endif %}
+      </div>
     </div>
   </div>
+  <div class="legal"><div class="wrap">{{ s.name | default: site.title }} · © {{ site.time | date: "%Y" }}</div></div>
 </footer>

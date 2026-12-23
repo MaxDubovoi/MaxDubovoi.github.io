@@ -1,4 +1,4 @@
-{% assign s = site.data.settings %}<!doctype html>
+{% assign s = site.data.settings %}{% assign h = site.data.home %}<!doctype html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
@@ -16,7 +16,13 @@
   <div class="wrap bar">
     <a class="brand" href="{{ '/' | relative_url }}">{% if s.logo and s.logo != "" %}<img src="{{ s.logo | relative_url }}" alt="{{ s.name | escape }}">{% else %}{% include mark.html %}{{ s.name | default: site.title }}{% endif %}</a>
     <nav>
+      {% assign home = '/' | relative_url %}
+      {% if h.about_text != "" or s.about != "" %}<a href="{{ home }}#about">Про компанію</a>{% endif %}
       <a href="{{ '/catalog/' | relative_url }}">{{ s.catalog_title | default: "Каталог" }}</a>
+      {% if site.data.brands.items.size > 0 %}<a href="{{ home }}#brands">Бренди</a>{% endif %}
+      {% if site.data.slides.items.size > 0 %}<a href="{{ home }}#solutions">Рішення</a>{% endif %}
+      {% if site.data.industries.items.size > 0 %}<a href="{{ home }}#industries">Галузі</a>{% endif %}
+      {% if site.data.catalogs.items.size > 0 %}<a href="{{ home }}#catalogs">Каталоги</a>{% endif %}
       {% assign menu_pages = site.info | where: "menu", true | sort: "order" %}
       {% for m in menu_pages %}<a href="{{ m.url | relative_url }}">{{ m.title }}</a>{% endfor %}
       <a href="#contacts">Контакти</a>
