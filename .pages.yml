@@ -68,6 +68,7 @@ content:
         fields:
           - { name: country, label: "Країна", type: string }
           - { name: name, label: "Назва бренду", type: string }
+          - { name: logo, label: "Логотип бренду (необов'язково)", type: image }
           - { name: description, label: "Короткий опис", type: string }
 
   - name: slides

@@ -26,7 +26,7 @@ layout: default
   <div class="wrap">
     <p class="eb">{{ h.brands_title | default: "Бренди, які ми представляємо" }}</p>
     <div class="brands">
-      {% for b in brands %}<div class="brand-card">{% if b.country %}<small>{{ b.country }}</small>{% endif %}<b>{{ b.name }}</b>{% if b.description %}<span>{{ b.description }}</span>{% endif %}</div>{% endfor %}
+      {% for b in brands %}<div class="brand-card">{% if b.country %}<small>{{ b.country }}</small>{% endif %}{% if b.logo and b.logo != "" %}<img class="blogo" src="{{ b.logo | relative_url }}" alt="{{ b.name | escape }}" loading="lazy">{% else %}<b>{{ b.name }}</b>{% endif %}{% if b.description %}<span>{{ b.description }}</span>{% endif %}</div>{% endfor %}
     </div>
   </div>
 </section>
