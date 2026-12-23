@@ -108,7 +108,7 @@ layout: default
     <h2>{{ h.industries_title | default: "Галузі застосування" }}</h2>
     {% if h.industries_intro and h.industries_intro != "" %}<p class="lead">{{ h.industries_intro }}</p>{% endif %}
     <div class="grid3">
-      {% for i in inds %}<div class="card ind"><div class="ph wide">{% if i.image and i.image != "" %}<img src="{{ i.image | relative_url }}" alt="" loading="lazy">{% endif %}</div><div class="cb"><span class="sq" aria-hidden="true"></span><h3>{{ i.title }}</h3><p>{{ i.text }}</p></div></div>{% endfor %}
+      {% for i in inds %}<div class="card ind"><div class="ph wide">{% if i.image and i.image != "" %}<img src="{{ i.image | relative_url }}" alt="" loading="lazy">{% endif %}</div><div class="cb">{% if i.icon_image and i.icon_image != "" %}<img class="icimg" src="{{ i.icon_image | relative_url }}" alt="">{% elsif i.icon and i.icon != "" %}<span class="ico" aria-hidden="true">{% include icon.html name=i.icon %}</span>{% endif %}<h3>{{ i.title }}</h3><p>{{ i.text }}</p></div></div>{% endfor %}
     </div>
   </div>
 </section>
@@ -121,7 +121,7 @@ layout: default
   <h2>{{ h.advantages_title | default: "Переваги співпраці" }}</h2>
   {% if h.advantages_intro and h.advantages_intro != "" %}<p class="lead">{{ h.advantages_intro }}</p>{% endif %}
   <div class="adv">
-    {% for a in adv %}<div><span class="sq" aria-hidden="true"></span><h3>{{ a.title }}</h3><p>{{ a.text }}</p></div>{% endfor %}
+    {% for a in adv %}<div>{% if a.icon_image and a.icon_image != "" %}<img class="icimg" src="{{ a.icon_image | relative_url }}" alt="">{% elsif a.icon and a.icon != "" %}<span class="ico" aria-hidden="true">{% include icon.html name=a.icon %}</span>{% endif %}<h3>{{ a.title }}</h3><p>{{ a.text }}</p></div>{% endfor %}
   </div>
 </section>
 {% endif %}

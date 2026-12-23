@@ -97,6 +97,28 @@ content:
         list: true
         fields:
           - { name: title, label: "Назва", type: string }
+          - name: icon
+            label: "Іконка зі списку"
+            type: select
+            options:
+              values:
+              - { value: truck, label: "Вантажівка (доставка)" }
+              - { value: warehouse, label: "Склад" }
+              - { value: globe, label: "Глобус (імпорт, світ)" }
+              - { value: chart, label: "Графік (ціна, ефективність)" }
+              - { value: nut, label: "Гайка (метал, виробництво)" }
+              - { value: drill, label: "Свердло" }
+              - { value: ruler, label: "Лінійка (точність)" }
+              - { value: target, label: "Мішень (точність)" }
+              - { value: shield, label: "Щит (гарантія, якість)" }
+              - { value: clock, label: "Годинник (швидкість)" }
+              - { value: partners, label: "Партнерство" }
+              - { value: factory, label: "Завод" }
+              - { value: package, label: "Посилка (постачання)" }
+              - { value: phone, label: "Телефон (консультація)" }
+              - { value: mail, label: "Лист" }
+              - { value: star, label: "Зірка (якість)" }
+          - { name: icon_image, label: "Або власна іконка (завантажте файл)", type: image }
           - { name: text, label: "Опис", type: text }
           - { name: image, label: "Фото", type: image }
 
@@ -111,6 +133,28 @@ content:
         list: true
         fields:
           - { name: title, label: "Заголовок", type: string }
+          - name: icon
+            label: "Іконка зі списку"
+            type: select
+            options:
+              values:
+              - { value: truck, label: "Вантажівка (доставка)" }
+              - { value: warehouse, label: "Склад" }
+              - { value: globe, label: "Глобус (імпорт, світ)" }
+              - { value: chart, label: "Графік (ціна, ефективність)" }
+              - { value: nut, label: "Гайка (метал, виробництво)" }
+              - { value: drill, label: "Свердло" }
+              - { value: ruler, label: "Лінійка (точність)" }
+              - { value: target, label: "Мішень (точність)" }
+              - { value: shield, label: "Щит (гарантія, якість)" }
+              - { value: clock, label: "Годинник (швидкість)" }
+              - { value: partners, label: "Партнерство" }
+              - { value: factory, label: "Завод" }
+              - { value: package, label: "Посилка (постачання)" }
+              - { value: phone, label: "Телефон (консультація)" }
+              - { value: mail, label: "Лист" }
+              - { value: star, label: "Зірка (якість)" }
+          - { name: icon_image, label: "Або власна іконка (завантажте файл)", type: image }
           - { name: text, label: "Текст", type: text }
 
   - name: catalogs
