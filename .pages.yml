@@ -9,7 +9,8 @@ content:
     path: _data/settings.yml
     fields:
       - { name: name, label: "Назва сайту", type: string }
-      - { name: tagline, label: "Слоган (під назвою)", type: string }
+      - { name: hero_title, label: "Великий заголовок на першій сторінці", type: string }
+      - { name: tagline, label: "Слоган (під заголовком)", type: text }
       - { name: logo, label: "Логотип (необов'язково)", type: image }
       - { name: hero_image, label: "Головне фото на першій сторінці", type: image }
       - { name: accent, label: "Колір кнопок (HEX-код, наприклад: #C81E26)", type: string }
@@ -23,10 +24,106 @@ content:
       - { name: hours, label: "Години роботи", type: string }
       - { name: map_link, label: "Посилання на карту (Google Maps)", type: string }
       - { name: form_action, label: "Адреса форми запитів (Formspree тощо)", type: string }
+      - { name: request_text, label: "Текст у блоці «Запит ціни» внизу сайту", type: text }
       - { name: no_price_text, label: "Текст, якщо ціна не вказана", type: string }
       - { name: catalog_title, label: "Заголовок каталогу", type: string }
       - { name: catalog_intro, label: "Текст над каталогом", type: text }
       - { name: footer_note, label: "Додатковий текст унизу сайту", type: text }
+
+  - name: home
+    label: "Головна: тексти блоків"
+    type: file
+    path: _data/home.yml
+    fields:
+      - { name: eyebrow, label: "Рядок над великим заголовком", type: string }
+      - { name: hero_button, label: "Кнопка на першому екрані", type: string }
+      - { name: brands_title, label: "Заголовок блоку брендів", type: string }
+      - { name: about_title, label: "Про компанію: заголовок", type: string }
+      - { name: about_text, label: "Про компанію: текст (якщо порожньо, береться «Про нас» з налаштувань)", type: rich-text }
+      - { name: about_image, label: "Про компанію: фото", type: image }
+      - { name: products_title, label: "Продукція: заголовок", type: string }
+      - { name: solutions_title, label: "Рішення: заголовок", type: string }
+      - { name: solutions_text, label: "Рішення: текст", type: text }
+      - { name: solutions_button, label: "Рішення: кнопка", type: string }
+      - { name: industries_title, label: "Галузі: заголовок", type: string }
+      - { name: industries_intro, label: "Галузі: підзаголовок", type: text }
+      - { name: advantages_title, label: "Переваги: заголовок", type: string }
+      - { name: advantages_intro, label: "Переваги: підзаголовок", type: text }
+      - { name: catalogs_title, label: "Каталоги: заголовок", type: string }
+      - { name: contact_title, label: "Внизу сайту: заголовок", type: string }
+      - { name: contact_intro, label: "Внизу сайту: підзаголовок", type: text }
+      - { name: tech_title, label: "Технічні консультації: заголовок", type: string }
+      - { name: tech_phone, label: "Технічні консультації: телефон", type: string }
+      - { name: tech_email, label: "Технічні консультації: e-mail", type: string }
+
+  - name: brands
+    label: "Головна: бренди"
+    type: file
+    path: _data/brands.yml
+    fields:
+      - name: items
+        label: "Список"
+        type: object
+        list: true
+        fields:
+          - { name: country, label: "Країна", type: string }
+          - { name: name, label: "Назва бренду", type: string }
+          - { name: description, label: "Короткий опис", type: string }
+
+  - name: slides
+    label: "Головна: індивідуальні рішення (слайдер)"
+    type: file
+    path: _data/slides.yml
+    fields:
+      - name: items
+        label: "Список"
+        type: object
+        list: true
+        fields:
+          - { name: label, label: "Підпис зверху", type: string }
+          - { name: title, label: "Заголовок", type: string }
+          - { name: text, label: "Опис", type: text }
+          - { name: image, label: "Фото", type: image }
+
+  - name: industries
+    label: "Головна: галузі"
+    type: file
+    path: _data/industries.yml
+    fields:
+      - name: items
+        label: "Список"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: "Назва", type: string }
+          - { name: text, label: "Опис", type: text }
+          - { name: image, label: "Фото", type: image }
+
+  - name: advantages
+    label: "Головна: переваги"
+    type: file
+    path: _data/advantages.yml
+    fields:
+      - name: items
+        label: "Список"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: "Заголовок", type: string }
+          - { name: text, label: "Текст", type: text }
+
+  - name: catalogs
+    label: "Головна: каталоги для завантаження"
+    type: file
+    path: _data/catalogs.yml
+    fields:
+      - name: items
+        label: "Список"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: "Назва", type: string }
+          - { name: file, label: "Файл (PDF)", type: file }
 
   - name: products
     label: "Товари"

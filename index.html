@@ -1,16 +1,16 @@
 ---
 layout: default
 ---
-{% assign s = site.data.settings %}
+{% assign s = site.data.settings %}{% assign h = site.data.home %}
 {% assign all = site.products | where_exp: "p", "p.hidden != true" %}
 <section class="wrap hero">
   <div class="hcopy">
+    {% if h.eyebrow and h.eyebrow != "" %}<p class="eb">{{ h.eyebrow }}</p>{% endif %}
     <h1>{{ s.hero_title | default: s.name }}</h1>
     {% if s.tagline and s.tagline != "" %}<p class="lead">{{ s.tagline }}</p>{% endif %}
     {% if s.home_text and s.home_text != "" %}<div class="prose">{{ s.home_text | markdownify }}</div>{% endif %}
     <div class="actions">
-      <a class="btn" href="{{ '/catalog/' | relative_url }}">Дивитися каталог</a>
-      <a class="btn alt" href="#contacts">Запит ціни</a>
+      <a class="btn" href="{{ '/catalog/' | relative_url }}">{{ h.hero_button | default: "Дивитися каталог" }} ↗</a>
     </div>
   </div>
   {% if s.hero_image and s.hero_image != "" %}
@@ -20,30 +20,136 @@ layout: default
   {% endif %}
 </section>
 
+{% assign brands = site.data.brands.items %}
+{% if brands.size > 0 %}
+<section class="band" id="brands">
+  <div class="wrap">
+    <p class="eb">{{ h.brands_title | default: "Бренди, які ми представляємо" }}</p>
+    <div class="brands">
+      {% for b in brands %}<div class="brand-card">{% if b.country %}<small>{{ b.country }}</small>{% endif %}<b>{{ b.name }}</b>{% if b.description %}<span>{{ b.description }}</span>{% endif %}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% assign about = h.about_text %}{% if about == "" or about == nil %}{% assign about = s.about %}{% endif %}
+{% if about and about != "" %}
+<section class="sect" id="about">
+  <div class="wrap split">
+    <div>
+      <p class="eb n">Про компанію</p>
+      <h2 class="uline">{{ h.about_title | default: "Про компанію" }}</h2>
+      {% if h.about_image and h.about_image != "" %}<img class="aimg" src="{{ h.about_image | relative_url }}" alt="">{% endif %}
+    </div>
+    <div class="prose lead2">{{ about | markdownify }}</div>
+  </div>
+</section>
+{% endif %}
+
 {% assign cats = all | map: "category" | uniq | sort %}
 {% if cats.size > 0 %}
-<section class="wrap">
-  <h2 class="sec">Категорії</h2>
-  <div class="tiles">
-    {% for c in cats %}{% if c and c != "" %}{% assign n = all | where: "category", c | size %}<a class="tile" href="{{ '/catalog/' | relative_url }}#{{ c | uri_escape }}"><b>{{ c }}</b><span>Товарів: {{ n }}</span></a>{% endif %}{% endfor %}
+<section class="wrap sect" id="products">
+  <p class="eb n">Продукція</p>
+  <h2>{{ h.products_title | default: "Продукція" }}</h2>
+  <div class="grid3">
+    {% assign k = 0 %}
+    {% for c in cats %}{% if c and c != "" %}
+      {% assign k = k | plus: 1 %}
+      {% assign in_cat = all | where: "category", c %}
+      {% assign img = "" %}{% for p in in_cat %}{% if p.image and p.image != "" and img == "" %}{% assign img = p.image %}{% endif %}{% endfor %}
+      <a class="card cat-card" href="{{ '/catalog/' | relative_url }}#{{ c | uri_escape }}">
+        <div class="ph wide">{% if img != "" %}<img src="{{ img | relative_url }}" alt="" loading="lazy">{% endif %}</div>
+        <div class="cb"><div class="eb sm">{% if k < 10 %}0{% endif %}{{ k }} / Категорія</div><h3>{{ c }}</h3><p>Товарів: {{ in_cat.size }}</p><span class="lnk">Запитати про продукцію →</span></div>
+      </a>
+    {% endif %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% assign slides = site.data.slides.items %}
+{% if slides.size > 0 %}
+<section class="dark" id="solutions">
+  <div class="wrap split center">
+    <div>
+      <p class="eb n lt">Індивідуальні рішення</p>
+      <h2>{{ h.solutions_title | default: "Індивідуальні рішення" }}</h2>
+      {% if h.solutions_text and h.solutions_text != "" %}<p class="lead lt">{{ h.solutions_text }}</p>{% endif %}
+      <a class="btn" href="#contacts">{{ h.solutions_button | default: "Обговорити завдання" }} ↗</a>
+    </div>
+    <div class="slider" data-slider>
+      {% for sl in slides %}
+      <div class="slide"{% unless forloop.first %} hidden{% endunless %}>
+        <div class="slmeta"><span>{{ sl.label }}</span></div>
+        <div class="ph wide">{% if sl.image and sl.image != "" %}<img src="{{ sl.image | relative_url }}" alt="">{% endif %}</div>
+        <h3>{{ sl.title }}</h3><p>{{ sl.text }}</p>
+      </div>
+      {% endfor %}
+      {% if slides.size > 1 %}
+      <div class="slnav"><button type="button" data-prev aria-label="Назад">←</button><span data-count>1 / {{ slides.size }}</span><button type="button" data-next aria-label="Далі">→</button></div>
+      {% endif %}
+    </div>
   </div>
 </section>
 {% endif %}
 
 {% assign featured = all | where: "featured", true %}
-{% if featured.size == 0 %}{% assign featured = all %}{% endif %}
 {% if featured.size > 0 %}
-<section class="wrap">
-  <h2 class="sec">Популярні товари</h2>
+<section class="wrap sect">
+  <h2>Популярні товари</h2>
   <div class="grid">{% for p in featured limit: 8 %}{% include card.html p=p %}{% endfor %}</div>
 </section>
 {% endif %}
 
-{% if s.about and s.about != "" %}
-<section class="band">
-  <div class="wrap prose">
-    <h2>Про нас</h2>
-    {{ s.about | markdownify }}
+{% assign inds = site.data.industries.items %}
+{% if inds.size > 0 %}
+<section class="band" id="industries">
+  <div class="wrap">
+    <p class="eb n">Галузі застосування</p>
+    <h2>{{ h.industries_title | default: "Галузі застосування" }}</h2>
+    {% if h.industries_intro and h.industries_intro != "" %}<p class="lead">{{ h.industries_intro }}</p>{% endif %}
+    <div class="grid3">
+      {% for i in inds %}<div class="card ind"><div class="ph wide">{% if i.image and i.image != "" %}<img src="{{ i.image | relative_url }}" alt="" loading="lazy">{% endif %}</div><div class="cb"><span class="sq" aria-hidden="true"></span><h3>{{ i.title }}</h3><p>{{ i.text }}</p></div></div>{% endfor %}
+    </div>
   </div>
 </section>
 {% endif %}
+
+{% assign adv = site.data.advantages.items %}
+{% if adv.size > 0 %}
+<section class="wrap sect" id="advantages">
+  <p class="eb n">Переваги співпраці</p>
+  <h2>{{ h.advantages_title | default: "Переваги співпраці" }}</h2>
+  {% if h.advantages_intro and h.advantages_intro != "" %}<p class="lead">{{ h.advantages_intro }}</p>{% endif %}
+  <div class="adv">
+    {% for a in adv %}<div><span class="sq" aria-hidden="true"></span><h3>{{ a.title }}</h3><p>{{ a.text }}</p></div>{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% assign cats_files = site.data.catalogs.items %}
+{% if cats_files.size > 0 %}
+<section class="band" id="catalogs">
+  <div class="wrap">
+    <p class="eb n">Каталоги</p>
+    <h2>{{ h.catalogs_title | default: "Каталоги" }}</h2>
+    <div class="dls">{% for f in cats_files %}{% if f.file and f.file != "" %}<a href="{{ f.file | relative_url }}">{{ f.title | default: "Каталог" }} ↓</a>{% endif %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<script>
+(function () {
+  var box = document.querySelector('[data-slider]');
+  if (!box) return;
+  var sl = [].slice.call(box.querySelectorAll('.slide')), i = 0;
+  var cnt = box.querySelector('[data-count]');
+  function show(n) {
+    i = (n + sl.length) % sl.length;
+    sl.forEach(function (s, k) { s.hidden = k !== i; });
+    if (cnt) cnt.textContent = (i + 1) + ' / ' + sl.length;
+  }
+  var p = box.querySelector('[data-prev]'), n = box.querySelector('[data-next]');
+  if (p) p.addEventListener('click', function () { show(i - 1); });
+  if (n) n.addEventListener('click', function () { show(i + 1); });
+})();
+</script>
